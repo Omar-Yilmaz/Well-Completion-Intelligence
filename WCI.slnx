@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WCI.Calculations/WCI.Calculations.csproj" />
+    <Project Path="src/WCI.Core/WCI.Core.csproj" />
+    <Project Path="src/WCI.Schematics/WCI.Schematics.csproj" />
+    <Project Path="src/WCI.Data/WCI.Data.csproj" />
+    <Project Path="src/WCI.Reporting/WCI.Reporting.csproj" />
+    <Project Path="src/WCI.App/WCI.App.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WCI.Tests/WCI.Tests.csproj" />
+  </Folder>
+</Solution>

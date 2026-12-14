@@ -1,0 +1,83 @@
+<UserControl x:Class="WCI.App.Views.ComparisonView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:WCI.App.Views"
+             xmlns:svc="clr-namespace:WCI.App.Services">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Style="{StaticResource H1}" Text="Completion comparison"/>
+        <TextBlock Grid.Row="1" Text="{Binding Note}" Style="{StaticResource Muted}" Margin="0,0,12,10"/>
+
+        <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Assembly Cards Row (each card occupies 300px + 12px right margin = 312px column stride) -->
+                <ItemsControl ItemsSource="{Binding Columns}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Width="300" Margin="0,0,12,12" Padding="14">
+                                <StackPanel>
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Right" Style="{StaticResource GoodBadge}"
+                                                Visibility="{Binding IsSelected, Converter={StaticResource B2V}}" VerticalAlignment="Center">
+                                            <TextBlock Text="ACTIVE" FontSize="9.5" FontWeight="Bold" Foreground="{DynamicResource GoodBrush}"/>
+                                        </Border>
+                                        <TextBlock Text="{Binding Label}" FontWeight="SemiBold" FontSize="13.5" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding Suitability}" Foreground="{DynamicResource AccentBrush}" FontSize="20" FontWeight="Bold" Margin="0,3,0,4"/>
+                                    <ProgressBar Style="{StaticResource SlimProgressBar}" Minimum="0" Maximum="100" Value="{Binding SuitabilityValue}" Margin="0,0,0,6"/>
+                                    <TextBlock Text="{Binding Assembly}" Style="{StaticResource Muted}" FontSize="11.5" MinHeight="34"/>
+                                    <Button Style="{StaticResource Primary}" Content="Use This Design" Margin="0,6,0,8" Padding="10,6"
+                                            Command="{Binding DataContext.SelectAssemblyCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"/>
+                                    <Border Background="White" CornerRadius="6" Padding="4" BorderBrush="{DynamicResource BorderBrushX}" BorderThickness="1">
+                                        <Image Source="{Binding Image}" Height="370" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- Aligned Qualitative Matrix Rows (exact 300px + 12px stride matching cards above) -->
+                <ItemsControl ItemsSource="{Binding Rows}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}" Padding="0,10" Margin="0,0,12,8">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="14,0,14,6">
+                                        <TextBlock Text="{Binding Category}" FontWeight="SemiBold" FontSize="13"/>
+                                        <TextBlock Text="{Binding Basis, StringFormat='  ({0})'}" Style="{StaticResource Muted}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <ItemsControl ItemsSource="{Binding Cells}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Width="300" Margin="0,0,12,0" Padding="14,4">
+                                                    <TextBlock Text="{Binding}" FontSize="12.5"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

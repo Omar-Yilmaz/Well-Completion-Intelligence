@@ -1,0 +1,101 @@
+<UserControl x:Class="WCI.App.Views.SchematicView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:WCI.App.Views"
+             xmlns:svc="clr-namespace:WCI.App.Services">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="335"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,12,0">
+                <TextBlock Style="{StaticResource H1}" Text="Schematic designer"/>
+
+                <WrapPanel Margin="0,0,0,6">
+                    <Button Style="{StaticResource Primary}" Content="Copy PNG" Command="{Binding CopyPngCommand}" ToolTip="Copy high-res schematic directly to clipboard"/>
+                    <Button Content="Export SVG" Command="{Binding ExportSvgCommand}"/>
+                    <Button Content="Export PNG" Command="{Binding ExportPngCommand}"/>
+                </WrapPanel>
+
+                <!-- Zoom & Crosshair Controls -->
+                <Border Style="{StaticResource Card}" Padding="12,10" Margin="0,4,0,8">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,4">
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding ZoomPercent}" Foreground="{DynamicResource AccentBrush}" FontWeight="Bold"/>
+                            <TextBlock Text="Zoom (or Ctrl + Wheel)" FontWeight="SemiBold" FontSize="12.5"/>
+                        </DockPanel>
+                        <Slider Minimum="0.3" Maximum="3" Value="{Binding Zoom}"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,6">
+                            <Button Content="−" Command="{Binding ZoomOutCommand}" Width="34" Padding="0,4"/>
+                            <Button Content="Fit" Command="{Binding FitCommand}" Padding="12,4"/>
+                            <Button Content="+" Command="{Binding ZoomInCommand}" Width="34" Padding="0,4"/>
+                        </StackPanel>
+                        <CheckBox Content="Live depth crosshair (ft MD / m)" IsChecked="{Binding ShowCrosshair}" Margin="0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Layers -->
+                <DockPanel Margin="0,4,0,4">
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Content="All" Command="{Binding ShowAllLayersCommand}" Padding="8,2" FontSize="11" Margin="0,0,4,0"/>
+                        <Button Content="None" Command="{Binding HideAllLayersCommand}" Padding="8,2" FontSize="11" Margin="0"/>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource H2}" Text="Layers" Margin="0"/>
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding Layers}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="{Binding Name}" IsChecked="{Binding IsVisible}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Style="{StaticResource H2}" Text="Editable components (depth, ft MD)"/>
+                <DataGrid ItemsSource="{Binding Components}" MaxHeight="230">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Component" Binding="{Binding Label}" IsReadOnly="True" Width="*"/>
+                        <DataGridTextColumn Header="Depth" Binding="{Binding DepthFt, UpdateSourceTrigger=LostFocus, Converter={StaticResource NumConv}}" Width="76"/>
+                        <DataGridCheckBoxColumn Header="Default" Binding="{Binding IsDefault, Mode=OneWay}" IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,4">
+                    <Button Style="{StaticResource Primary}" Content="Apply edits" Command="{Binding ApplyEditsCommand}"/>
+                    <Button Content="Reset" Command="{Binding ResetEditsCommand}"/>
+                </StackPanel>
+                <TextBlock Text="{Binding Issues}" Foreground="{DynamicResource WarnBrush}" FontSize="12"/>
+
+                <!-- Click-to-Inspect Component Readout -->
+                <Border Style="{StaticResource MetricCard}" Margin="0,8,0,8">
+                    <StackPanel>
+                        <TextBlock Text="COMPONENT INSPECTOR" Style="{StaticResource Muted}" FontSize="10" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding ElementName=CanvasHost, Path=InspectedComponentText}" FontSize="11.5" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Right Interactive Canvas Host -->
+        <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,12,0" Padding="10">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                    <Border DockPanel.Dock="Right" Style="{StaticResource Badge}">
+                        <TextBlock Text="{Binding ElementName=CanvasHost, Path=HoveredDepthText}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}"/>
+                    </Border>
+                    <TextBlock Text="Hover for depth &amp; tooltips • Click component to inspect • Ctrl + Wheel to zoom" Style="{StaticResource Muted}" FontSize="11.5" VerticalAlignment="Center"/>
+                </DockPanel>
+                <ScrollViewer x:Name="CanvasScroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" Background="White"
+                              PreviewMouseWheel="CanvasScroll_PreviewMouseWheel">
+                    <Grid>
+                        <Grid.LayoutTransform>
+                            <ScaleTransform ScaleX="{Binding Zoom}" ScaleY="{Binding Zoom}"/>
+                        </Grid.LayoutTransform>
+                        <v:SchematicCanvas x:Name="CanvasHost" Model="{Binding Session.Schematic}" Hidden="{Binding Hidden}"
+                                           Version="{Binding Version}" ShowCrosshair="{Binding ShowCrosshair}"/>
+                    </Grid>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+    </Grid>
+</UserControl>

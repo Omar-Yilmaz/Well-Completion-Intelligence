@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>WellCompletionIntelligence</AssemblyName>
+    <RootNamespace>WCI.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.0" />
+    <PackageReference Include="Serilog" Version="4.2.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+    <PackageReference Include="WpfMath" Version="2.1.0" />
+    <ProjectReference Include="..\WCI.Core\WCI.Core.csproj" />
+    <ProjectReference Include="..\WCI.Calculations\WCI.Calculations.csproj" />
+    <ProjectReference Include="..\WCI.Schematics\WCI.Schematics.csproj" />
+    <ProjectReference Include="..\WCI.Data\WCI.Data.csproj" />
+    <ProjectReference Include="..\WCI.Reporting\WCI.Reporting.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Assets\kik.png" />
+    <Resource Include="Assets\eng1.png" />
+    <Content Include="Assets\kik.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\eng1.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\data\charts\**\*" LinkBase="data\charts" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
