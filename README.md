@@ -44,3 +44,10 @@ project in this order: Calculations -> Core -> Schematics -> Data -> Reporting -
 
 ## Source audit of the PDF worked example (pp.48-49)
 See docs/PDF_AUDIT.md. Printed Sc 6.88, St 8.58, dPskin 528.74 psi and FE 0.47 are wrong; correct values are 7.083, 8.783, 540.1 psi, 0.46.
+
+---
+
+## Author & License
+
+**Omar Yilmaz** — Department of Petroleum Engineering, University of Kirkuk ([GitHub](https://github.com/Omar-Yilmaz))  
+Licensed under the [MIT License](./LICENSE).
